@@ -4,10 +4,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SchoolPepProjectApplicationTests {
+Public Class LoginRequest {
+ Private String UserIDorEmail;
+ Private String Password;
+ Privete String role;
+ }
 
-	@Test
-	void contextLoads() {
-	}
-
-}
