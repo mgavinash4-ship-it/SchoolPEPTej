@@ -132,5 +132,29 @@ public class StudentServiceImpl implements StudentService {
         // Soft delete
         student.setStatus(SchoolConstants.IN_ACTIVE);
         studentRepository.save(student);
+
+        @Override
+        public ResponseEntity<AssignmentPerformanceResponse> getAssignmentPerformance(
+            Long studentId,
+            String term) {
+
+            // Dummy weekly calculation (replace with DB logic later)
+            Map<String, Double> weeklyData = new HashMap<>();
+
+            weeklyData.put("Week1", 80.0);
+            weeklyData.put("Week2", 75.0);
+            weeklyData.put("Week3", 0.0); // missing week handled gracefully
+            weeklyData.put("Week4", 90.0);
+
+            AssignmentPerformanceResponse response = new AssignmentPerformanceResponse();
+            response.setStudentId(studentId);
+            response.setTerm(term);
+            response.setWeeklyPercentage(weeklyData);
+
+            return ResponseEntity.ok(response);
+        }
+
+
+
     }
 }

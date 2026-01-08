@@ -16,8 +16,14 @@ public interface StudentService {
 
     void updateStudentDetails(Long studentId, StudentRegistrationRequest request);
 
-    List<StudentDetailsResponse> getStudentsBySchoolId(Long schoolId);
+
+    ResponseEntity<AssignmentPerformanceResponse> getAssignmentPerformance(
+        Long studentId,
+        String term
+    );
+
+
 
 //    void updateStudentDetails(Integer studentId, StudentRegistrationRequest request);
 }
-]\
+

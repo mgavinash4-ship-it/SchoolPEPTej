@@ -1,7 +1,10 @@
 package com.nimblix.SchoolPEPProject.Controller;
 
+private final AssignmentPerformanceService assignmentPerformanceService;
+
 import com.nimblix.SchoolPEPProject.Service.AcademicPerformanceService;
 import com.nimblix.SchoolPEPProject.Service.AttendancePerformanceService;
+import com.nimblix.SchoolPEPProject.Service.AssignmentPerformanceService;
 import com.nimblix.SchoolPEPProject.dto.AcademicPerformanceResponse;
 import com.nimblix.SchoolPEPProject.dto.AttendancePerformanceResponse;
 
@@ -16,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+5
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -109,8 +112,18 @@ public class StudentController {
             return ResponseEntity.ok(
                 attendancePerformanceService.getAttendancePerformance(studentId, week)
             );
+
+
+            @GetMapping("/api/students/{studentId}/assignment-performance")
+            public ResponseEntity<AssignmentPerformanceResponse> getAssignmentPerformance(
+                @PathVariable Long studentId,
+                @RequestParam String term) {
+
+                return studentService.getAssignmentPerformance(studentId, term);
+            }
+
         }
- 
+
     }
 
 
@@ -187,6 +200,17 @@ public class StudentController {
             return attendancePerformanceService
                 .getAttendancePerformance(studentId, week);
         }
+
+        @GetMapping("/{studentId}/assignment-performance")
+        public ResponseEntity<?> getAssignmentPerformance(
+            @PathVariable Long studentId,
+            @RequestParam String term) {
+
+            return ResponseEntity.ok(
+                assignmentPerformanceService.getAssignmentPerformance(studentId, term)
+            );
+        }
+
 
     }
 }

@@ -25,6 +25,7 @@ public class AcademicPerformanceService {
             total += subject.getPercentage();
         }
 
+
         int average = total / subjects.size();
 
         AcademicPerformanceResponse response = new AcademicPerformanceResponse();
